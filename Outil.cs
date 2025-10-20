@@ -23,6 +23,7 @@ namespace GestionEcolePrimaire
                             adapter.Fill(dataTable);
                         }
                     }
+                    // gee
                 }
                 catch (Exception ex)
                 {
