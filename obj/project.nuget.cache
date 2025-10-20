@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "ta4lJ+CJaK8=",
+  "dgSpecHash": "hsjTfTVjBzM=",
   "success": true,
-  "projectFilePath": "C:\\2nd_business_computing\\FrameWorkDeveloppement1\\ProjectSchoolManagment\\GestionEcoleLes4Colombes\\GestionEcoleLes4Colombes.csproj",
+  "projectFilePath": "C:\\Learn Programming\\GestionEcoleLes4Colombes\\GestionEcoleLes4Colombes.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\21629\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\21629\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

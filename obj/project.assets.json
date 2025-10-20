@@ -1700,24 +1700,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\21629\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\21629\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\2nd_business_computing\\FrameWorkDeveloppement1\\ProjectSchoolManagment\\GestionEcoleLes4Colombes\\GestionEcoleLes4Colombes.csproj",
+      "projectUniqueName": "C:\\Learn Programming\\GestionEcoleLes4Colombes\\GestionEcoleLes4Colombes.csproj",
       "projectName": "GestionEcoleLes4Colombes",
-      "projectPath": "C:\\2nd_business_computing\\FrameWorkDeveloppement1\\ProjectSchoolManagment\\GestionEcoleLes4Colombes\\GestionEcoleLes4Colombes.csproj",
+      "projectPath": "C:\\Learn Programming\\GestionEcoleLes4Colombes\\GestionEcoleLes4Colombes.csproj",
       "packagesPath": "C:\\Users\\21629\\.nuget\\packages\\",
-      "outputPath": "C:\\2nd_business_computing\\FrameWorkDeveloppement1\\ProjectSchoolManagment\\GestionEcoleLes4Colombes\\obj\\",
+      "outputPath": "C:\\Learn Programming\\GestionEcoleLes4Colombes\\obj\\",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
         "C:\\Users\\21629\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -1777,7 +1772,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.300/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

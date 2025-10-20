@@ -1,115 +1,244 @@
-# GestionEcoleLes4Colombes
+# 🏫 GestionEcoleLes4Colombes - School Management System
 
-A small WinForms application for managing a primary school (Les 4 Colombes). Built with .NET 9.0 (Windows) and Microsoft.Data.SqlClient.
+A comprehensive Windows Forms application built with C# and .NET 9.0 for managing all aspects of a school's operations, from student enrollment to teacher assignments and academic tracking.
 
-## Project structure
+## 📋 Table of Contents
 
-- Root: solution and project files
+- [Features](#-features)
+- [Screenshots](#-screenshots)
+- [Technology Stack](#-technology-stack)
+- [Prerequisites](#-prerequisites)
+- [Installation](#-installation)
+- [Database Setup](#-database-setup)
+- [Usage](#-usage)
+- [Project Structure](#-project-structure)
+- [Database Schema](#-database-schema)
+- [Contributing](#-contributing)
+- [License](#-license)
 
-  - `GestionEcoleLes4Colombes.sln` - Visual Studio solution
-  - `GestionEcoleLes4Colombes.csproj` - project file targeting `net9.0-windows`, WinForms
-  - `Program.cs` - application entrypoint (starts `Menu` form)
+## ✨ Features
 
-- Forms (UI) - main screens are implemented as partial WinForms classes:
+### 👥 User Management
+- **Role-based Access Control**: Admin and Teacher roles with different permissions
+- **User Authentication**: Secure login system with password protection
+- **Teacher Management**: Complete teacher profile management with specializations
 
-  - `Menu.cs` - main menu / navigation
-  - `Login.cs` - login screen (auth done against local DB)
-  - `Dashbord.cs` - dashboard with charts (uses `WinForms.DataVisualization`)
-  - `Gestion*` and `Inscription*` forms - CRUD screens for Users, Classes, Notes, Absences, Matières, Niveaux, Paiements, etc.
+### 🎓 Student Management
+- **Student Enrollment**: Comprehensive student registration with parent information
+- **Class Assignment**: Flexible student-to-class assignment system
+- **Parent-Student Relationships**: Track family connections and contact information
 
-- Data access helper:
+### 📚 Academic Management
+- **Level Management**: Organize academic levels (grades) with course schedules
+- **Subject Management**: Manage subjects and their associations with levels
+- **Class Management**: Create and manage classes with capacity limits
+- **Teacher Assignment**: Assign teachers to specific subjects, classes, and academic years
 
-  - `Outil.cs` (namespace `GestionEcolePrimaire`) - central DB helper with hard-coded connection string and convenience methods: `GetDataTable`, `RequtteMiseAjour`, `RequttedeRecherche`, `ChargementCBM`, `ChargementListBox`.
+### 📊 Academic Tracking
+- **Grade Management**: Record and manage student grades by trimester
+- **Attendance Tracking**: Monitor student attendance with detailed reporting
+- **Academic Year Management**: Organize everything by academic years
 
-- Custom input controls (under `Control/`): specialized TextBox controls (numeric, email, phone, alphanumeric, etc.).
+### 💰 Financial Management
+- **Payment Tracking**: Monitor tuition payments and payment status
+- **Financial Reports**: Track payment statistics and outstanding balances
 
-## Big-picture architecture
+### 📈 Analytics & Reporting
+- **Dashboard**: Comprehensive statistics and visual analytics
+- **Charts & Graphs**: Visual representation of academic and financial data
+- **Real-time Statistics**: Live updates of school metrics
 
-- Desktop WinForms UI (single-process) with multiple forms for features.
-- Direct ADO.NET access to a SQL Server database via `Microsoft.Data.SqlClient`.
-- `Outil` is the single point for DB connection and queries; forms call it directly for SELECT/INSERT/UPDATE/DELETE operations.
-- No ORM or repository abstractions; business logic is implemented directly inside forms.
+## 📸 Screenshots
 
-## Notable project-specific details
+### 🔐 Login System
+![Login Screen](docs/admin_screenshoots/login.png)
+*Secure authentication with role-based access*
 
-- Target: Windows only (`<UseWindowsForms>true</UseWindowsForms>`), .NET 9.0 (`net9.0-windows`).
-- The project depends on `Microsoft.Data.SqlClient` and `WinForms.DataVisualization` (charts).
-- The DB connection string is hard-coded in `Outil.cs`:
+### 📊 Dashboard & Statistics
+![Statistics Dashboard](docs/admin_screenshoots/statistics.png)
+*Comprehensive analytics and school metrics*
 
-  Data Source=LAPTOP-ODCPSS87;Initial Catalog=DB_EcoleLes4Colombes;Integrated Security=True;Trust Server Certificate=True
+### 👥 User Management
+![User Management](docs/admin_screenshoots/usermanagment.png)
+*Complete user administration with role management*
 
-  Update this to point to your SQL Server instance (or use Windows authentication) before running.
+### 🎓 Student Enrollment
+![Student Inscription](docs/admin_screenshoots/student_inscription.png)
+*Student registration with parent information*
 
-- Entry point: `Program.Main` launches `Menu` form with empty user info; the UI handles navigation and opens other forms.
+### 📚 Class Management
+![Class Management](docs/admin_screenshoots/class_managment.png)
+*Create and manage classes with capacity limits*
 
-## Build & run (Windows)
+### 📖 Level Management
+![Level Management](docs/admin_screenshoots/level_management.png)
+*Academic level organization with course schedules*
 
-1. Requirements
+### 📝 Subject Management
+![Subject Management](docs/admin_screenshoots/materiel_management.png)
+*Subject and curriculum management*
 
-   - .NET 9.0 SDK installed
-   - Visual Studio 2022/2023 (recommended) or `dotnet` CLI on Windows
-   - A reachable SQL Server instance with the expected schema and data (see `Outil.cs` connection string)
+### 👨‍🏫 Teacher Assignment
+![Teacher Assignment](docs/admin_screenshoots/affectation_Enseignant.png)
+*Assign teachers to subjects, classes, and academic years*
 
-2. From Visual Studio
+### 🎯 Student Assignment
+![Student Assignment](docs/admin_screenshoots/eleve_affectation.png)
+*Assign students to classes for specific academic years*
 
-   - Open `GestionEcoleLes4Colombes.sln` and run (Debug/Release as needed).
+### 📊 Grade Management
+![Grade Management](docs/admin_screenshoots/gestion_note_et_exit.png)
+*Comprehensive grade tracking and management*
 
-3. From command line (PowerShell)
+### ❌ Attendance Management
+![Attendance Management](docs/admin_screenshoots/gestion_abcsence.png)
+*Track and manage student attendance*
 
-```powershell
-cd "c:\Learn Programming\gestion_ecole"
-dotnet build -c Debug
-# Run the app (GUI) from build output:
-& "bin\Debug\net9.0-windows\GestionEcoleLes4Colombes.exe"
+### 🔑 Admin Access
+![Full Admin Access](docs/admin_screenshoots/full_access_for_admin.png)
+*Complete administrative access to all system features*
+
+## 🛠 Technology Stack
+
+- **Framework**: .NET 9.0
+- **UI**: Windows Forms
+- **Database**: SQL Server Express
+- **Data Access**: ADO.NET with SqlClient
+- **Charts**: WinForms.DataVisualization
+- **Language**: C# 12.0
+
+## 📋 Prerequisites
+
+- Windows 10/11
+- .NET 9.0 Runtime
+- SQL Server Express (LocalDB or full instance)
+- Visual Studio 2022 (for development)
+
+## 🚀 Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/GestionEcoleLes4Colombes.git
+   cd GestionEcoleLes4Colombes
+   ```
+
+2. **Restore dependencies**
+   ```bash
+   dotnet restore
+   ```
+
+3. **Build the application**
+   ```bash
+   dotnet build
+   ```
+
+4. **Run the application**
+   ```bash
+   dotnet run
+   ```
+
+## 🗄 Database Setup
+
+1. **Create the database**
+   - Install SQL Server Express
+   - Create a new database named `DB_EcoleLes4Colombes`
+
+2. **Update connection string**
+   - Modify the connection string in `Outil.cs` if needed:
+   ```csharp
+   public string connectionString = @"Data Source=.\SQLEXPRESS;Initial Catalog=DB_EcoleLes4Colombes;Integrated Security=True;Trust Server Certificate=True;";
+   ```
+
+3. **Database Schema**
+   The application uses a comprehensive database schema with the following main entities:
+   - **Utilisateur**: User accounts and authentication
+   - **Enseignant**: Teacher profiles and specializations
+   - **Eleve**: Student information and enrollment
+   - **Parent**: Parent/guardian information
+   - **Niveau**: Academic levels (grades)
+   - **Matiere**: Subjects and curriculum
+   - **Classe**: Classes with capacity management
+   - **AnneeScolaire**: Academic year organization
+   - **AffectationEnseignants**: Teacher assignments
+   - **AffectationEleve**: Student class assignments
+   - **Note**: Grade tracking by trimester
+   - **Absence**: Attendance management
+   - **Paiement**: Financial tracking
+
+## 💻 Usage
+
+### First Time Setup
+1. Launch the application
+2. Use the default admin credentials (if configured)
+3. Create your first academic year
+4. Set up academic levels and subjects
+5. Add teachers and students
+6. Assign students to classes
+
+### Daily Operations
+- **Teachers**: Access grade management and attendance tracking
+- **Administrators**: Full access to all system features
+- **Reports**: Generate statistics and analytics from the dashboard
+
+## 📁 Project Structure
+
+```
+GestionEcoleLes4Colombes/
+├── Control/                    # Custom UI controls
+│   ├── TextBoxAlphabetique.cs
+│   ├── TextBoxEmail.cs
+│   ├── TextBoxPhone.cs
+│   └── ...
+├── docs/
+│   └── admin_screenshoots/     # Application screenshots
+├── Resources/                  # Application resources
+├── Properties/                 # Project properties
+├── AffectationEleves.cs        # Student assignment management
+├── AffectationEnseignants.cs   # Teacher assignment management
+├── Dashbord.cs                 # Statistics dashboard
+├── GestionAbsences.cs          # Attendance management
+├── GestionClasses.cs           # Class management
+├── GestionMatieres.cs          # Subject management
+├── GestionNiveaux.cs           # Level management
+├── GestionNotes.cs             # Grade management
+├── GestionPaiements.cs         # Payment management
+├── GestionUtilisateurs.cs      # User management
+├── InscriptionEleves.cs        # Student enrollment
+├── Login.cs                    # Authentication
+├── Menu.cs                     # Main navigation
+├── Outil.cs                    # Database utilities
+└── Program.cs                  # Application entry point
 ```
 
-Note: the built exe will try to connect to the SQL Server specified in `Outil.cs` at startup when forms load data.
+## 🗃 Database Schema
 
-## Common tasks for contributors
+The application uses a relational database design with the following key relationships:
 
-- Local DB setup: there's no schema script in the repo. To run the app you must:
+- **Users** can be **Teachers** (one-to-one)
+- **Students** belong to **Classes** (many-to-many via AffectationEleve)
+- **Teachers** are assigned to **Subjects** and **Classes** (many-to-many via AffectationEnseignants)
+- **Students** have **Parents** (many-to-many via EleveParent)
+- **Classes** belong to **Levels** (many-to-one)
+- **Subjects** are associated with **Levels** (many-to-many via NiveauMatiere)
+- **Grades** link **Students**, **Subjects**, and **Academic Years**
+- **Attendance** tracks **Students** by **Academic Year**
 
-  - Create a database named `DB_EcoleLes4Colombes` (or change the connection string in `Outil.cs`).
-  - Create expected tables and sample data. Many forms expect specific column names (e.g. `IDAnneeScolaire`, `NomAnneeScolaire`, `Matiere`, `Utilisateur` columns). Inspect forms to see SQL queries used.
+## 🤝 Contributing
 
-- Changing the connection string:
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-  - Temporary: edit `Outil.cs` and replace the `connectionString` value.
-  - Recommended: extract to a config file or environment variable (future improvement).
+## 📄 License
 
-- UI changes:
-  - WinForms Designers generate `.Designer.cs` partial classes. Open with Visual Studio Designer to safely edit controls.
-  - Avoid manual edits to `.Designer.cs` unless necessary.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Patterns & conventions discovered
+## 📞 Support
 
-- Forms contain both UI code and business/data logic; expect data queries inline in forms (e.g., `GestionMatieres.LoadMatieres` uses direct SQL strings).
-- Data binding is often done by assigning `DataTable`/`DataSource` to controls.
-- Custom controls under `Control/` are used to validate input at the UI level.
-
-## Integration points & external dependencies
-
-- SQL Server: primary dependency. `Outil.cs` uses `Microsoft.Data.SqlClient`.
-- Charting: `WinForms.DataVisualization` and `System.Windows.Forms.DataVisualization.Charting` used in `Dashbord.cs`.
-
-## Troubleshooting & tips
-
-- If forms throw exceptions at load, likely causes:
-  - DB connection failing (wrong Data Source or DB not present).
-  - Missing tables/columns or unexpected null values returned by queries.
-- To debug DB queries, add temporary logging in `Outil.cs` to print the executed SQL and exceptions.
-- When editing UI, prefer Visual Studio designer to keep `.Designer.cs` consistent.
-
-## Next steps (recommended)
-
-- Move the connection string out of `Outil.cs` into `appsettings.json` or environment variables.
-- Add SQL schema and seed scripts to the repo to make it runnable for new contributors.
-- Extract data access into a separate data layer (repository/DAO) for testability and separation of concerns.
-
-## License & author
-
-Repository owner: Mahdi-hadj-amor
+For support and questions, please open an issue in the GitHub repository or contact the development team.
 
 ---
 
-If you'd like, I can also create a `.github/copilot-instructions.md` tailored to AI agents with concrete patterns and examples from `Outil.cs`, `Menu.cs`, and the forms. Do you want me to proceed with that next?
+**Made with ❤️ for educational institutions**
