@@ -5,7 +5,7 @@ namespace GestionEcolePrimaire
 {
     internal class Outil
     {
-        private string connectionString = "Data Source=LAPTOP-ODCPSS87;Initial Catalog=DB_EcoleLes4Colombes;Integrated Security=True;Trust Server Certificate=True";
+        public string connectionString = @"Data Source=.\SQLEXPRESS;Initial Catalog=DB_EcoleLes4Colombes;Integrated Security=True;Trust Server Certificate=True;";
 
         public DataTable GetDataTable(string query)
         {
