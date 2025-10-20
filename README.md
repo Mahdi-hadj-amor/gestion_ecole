@@ -212,6 +212,10 @@ GestionEcoleLes4Colombes/
 
 ## 🗃 Database Schema
 
+### 📊 Entity Relationship Diagram
+![Database Schema](docs/class_diagram.png)
+*Complete database schema showing all entities and their relationships*
+
 The application uses a relational database design with the following key relationships:
 
 - **Users** can be **Teachers** (one-to-one)
