@@ -1,0 +1,261 @@
+﻿namespace GestionEcoleLes4Colombes
+{
+    partial class AffectationEnseignants
+    {
+        // Variable nécessaire au concepteur.
+        private System.ComponentModel.IContainer components = null;
+        // Déclaration des contrôles utilisés dans le formulaire.
+        private System.Windows.Forms.DataGridView dataGridViewEnseignants;   // DataGridView pour afficher les enseignants.
+        private System.Windows.Forms.ComboBox comboBoxNiveau;                // ComboBox pour sélectionner le niveau.
+        private System.Windows.Forms.ComboBox comboBoxMatieres;              // ComboBox pour sélectionner la matière.
+        private System.Windows.Forms.ComboBox comboBoxClasses;               // ComboBox pour sélectionner la classe.
+        private System.Windows.Forms.DataGridView dataGridViewAssignments;   // DataGridView pour afficher les affectations.
+        private System.Windows.Forms.Button btnAffecter;                     // Bouton pour affecter une matière/classe à un enseignant.
+        private System.Windows.Forms.Button btnEditAssignment;               // Bouton pour modifier une affectation.
+        private System.Windows.Forms.Button btnDeleteAssignment;             // Bouton pour supprimer une affectation.
+        private System.Windows.Forms.Label lblNiveau;                        // Label pour le niveau.
+        private System.Windows.Forms.Label lblMatieres;                      // Label pour les matières.
+        private System.Windows.Forms.Label lblClasses;                       // Label pour les classes.
+        private System.Windows.Forms.Panel panelHeader;                      // Panel pour l'en-tête de la fenêtre.
+        private System.Windows.Forms.Label Homehead;                         // Label qui affiche le titre dans l'en-tête.
+
+        /// <summary>
+        /// Nettoie les ressources utilisées.
+        /// </summary>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();  // Libère tous les composants si nécessaire.
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Code généré par le Concepteur Windows Form
+
+        /// <summary>
+        /// Méthode requise pour la prise en charge du concepteur.
+        /// Ne modifiez pas le contenu de cette méthode avec l'éditeur de code.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            // Création des instances des contrôles
+            this.dataGridViewEnseignants = new System.Windows.Forms.DataGridView();
+            this.comboBoxNiveau = new System.Windows.Forms.ComboBox();
+            this.comboBoxMatieres = new System.Windows.Forms.ComboBox();
+            this.comboBoxClasses = new System.Windows.Forms.ComboBox();
+            this.dataGridViewAssignments = new System.Windows.Forms.DataGridView();
+            this.btnAffecter = new System.Windows.Forms.Button();
+            this.btnEditAssignment = new System.Windows.Forms.Button();
+            this.btnDeleteAssignment = new System.Windows.Forms.Button();
+            this.lblNiveau = new System.Windows.Forms.Label();
+            this.lblMatieres = new System.Windows.Forms.Label();
+            this.lblClasses = new System.Windows.Forms.Label();
+            this.panelHeader = new System.Windows.Forms.Panel();
+            this.Homehead = new System.Windows.Forms.Label();
+
+            // Initialisation des composants qui nécessitent le support ISupportInitialize
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewEnseignants)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewAssignments)).BeginInit();
+            this.panelHeader.SuspendLayout();
+            this.SuspendLayout();
+
+            // 
+            // dataGridViewEnseignants
+            // 
+            // Configure le DataGridView pour afficher automatiquement toutes les colonnes
+            this.dataGridViewEnseignants.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            // Configure la hauteur des en-têtes des colonnes
+            this.dataGridViewEnseignants.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            // Position du contrôle sur le formulaire
+            this.dataGridViewEnseignants.Location = new System.Drawing.Point(81, 101);
+            // Nom interne du contrôle
+            this.dataGridViewEnseignants.Name = "dataGridViewEnseignants";
+            // Largeur des en-têtes de ligne
+            this.dataGridViewEnseignants.RowHeadersWidth = 51;
+            // Taille du contrôle
+            this.dataGridViewEnseignants.Size = new System.Drawing.Size(1186, 236);
+            // Index de tabulation
+            this.dataGridViewEnseignants.TabIndex = 0;
+            // Abonnement à l'événement SelectionChanged pour réagir au changement de ligne sélectionnée
+            this.dataGridViewEnseignants.SelectionChanged += new System.EventHandler(this.dataGridViewEnseignants_SelectionChanged);
+
+            // 
+            // comboBoxNiveau
+            // 
+            this.comboBoxNiveau.FormattingEnabled = true;  // Active le formatage de la liste
+            // Position sur le formulaire
+            this.comboBoxNiveau.Location = new System.Drawing.Point(81, 390);
+            // Nom du contrôle
+            this.comboBoxNiveau.Name = "comboBoxNiveau";
+            // Taille du contrôle
+            this.comboBoxNiveau.Size = new System.Drawing.Size(200, 28);
+            // Index dans l'ordre de tabulation
+            this.comboBoxNiveau.TabIndex = 1;
+            // Abonnement à l'événement pour détecter lorsque la sélection change
+            this.comboBoxNiveau.SelectedIndexChanged += new System.EventHandler(this.comboBoxNiveau_SelectedIndexChanged);
+
+            // 
+            // comboBoxMatieres
+            // 
+            this.comboBoxMatieres.FormattingEnabled = true; // Active le formatage
+            this.comboBoxMatieres.Location = new System.Drawing.Point(81, 460); // Positionnement
+            this.comboBoxMatieres.Name = "comboBoxMatieres";     // Nom du contrôle
+            this.comboBoxMatieres.Size = new System.Drawing.Size(200, 28); // Taille
+            this.comboBoxMatieres.TabIndex = 2;                // Ordre de tabulation
+
+            // 
+            // comboBoxClasses
+            // 
+            this.comboBoxClasses.FormattingEnabled = true;   // Active le formatage
+            this.comboBoxClasses.Location = new System.Drawing.Point(81, 530); // Positionnement
+            this.comboBoxClasses.Name = "comboBoxClasses";      // Nom du contrôle
+            this.comboBoxClasses.Size = new System.Drawing.Size(200, 28); // Taille du contrôle
+            this.comboBoxClasses.TabIndex = 3;                 // Ordre de tabulation
+
+            // 
+            // dataGridViewAssignments
+            // 
+            this.dataGridViewAssignments.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dataGridViewAssignments.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridViewAssignments.Location = new System.Drawing.Point(324, 360);
+            this.dataGridViewAssignments.Name = "dataGridViewAssignments";
+            this.dataGridViewAssignments.RowHeadersWidth = 51;
+            this.dataGridViewAssignments.Size = new System.Drawing.Size(699, 290);
+            this.dataGridViewAssignments.TabIndex = 4;
+
+            // 
+            // btnAffecter
+            // 
+            this.btnAffecter.BackColor = System.Drawing.Color.DodgerBlue; // Couleur de fond bleue
+            this.btnAffecter.ForeColor = System.Drawing.Color.White;       // Texte en blanc
+            this.btnAffecter.Location = new System.Drawing.Point(81, 600);   // Positionnement
+            this.btnAffecter.Name = "btnAffecter";                           // Nom du bouton
+            this.btnAffecter.Size = new System.Drawing.Size(200, 50);        // Taille du bouton
+            this.btnAffecter.TabIndex = 6;                                 // Ordre de tabulation
+            this.btnAffecter.Text = "Affecter";                              // Texte affiché sur le bouton
+            this.btnAffecter.UseVisualStyleBackColor = false;              // Désactive l'utilisation de l'apparence système
+            // Abonnement au clic du bouton
+            this.btnAffecter.Click += new System.EventHandler(this.btnAffecter_Click);
+
+            // 
+            // btnEditAssignment
+            // 
+            this.btnEditAssignment.BackColor = System.Drawing.Color.Orange; // Couleur d'arrière-plan orange
+            this.btnEditAssignment.ForeColor = System.Drawing.Color.White;    // Texte en blanc
+            this.btnEditAssignment.Location = new System.Drawing.Point(1040, 430); // Position sur le formulaire
+            this.btnEditAssignment.Name = "btnEditAssignment";              // Nom du bouton
+            this.btnEditAssignment.Size = new System.Drawing.Size(200, 50);   // Taille du bouton
+            this.btnEditAssignment.TabIndex = 8;                             // Ordre de tabulation
+            this.btnEditAssignment.Text = "Modifier Affectation";             // Texte affiché sur le bouton
+            this.btnEditAssignment.UseVisualStyleBackColor = false;          // Utilise la couleur personnalisée
+            // Abonnement à l'événement Click pour le bouton
+            this.btnEditAssignment.Click += new System.EventHandler(this.btnEditAssignment_Click);
+
+            // 
+            // btnDeleteAssignment
+            // 
+            this.btnDeleteAssignment.BackColor = System.Drawing.Color.Red;   // Couleur d'arrière-plan rouge
+            this.btnDeleteAssignment.ForeColor = System.Drawing.Color.White;   // Texte en blanc
+            this.btnDeleteAssignment.Location = new System.Drawing.Point(1040, 500);// Position sur le formulaire
+            this.btnDeleteAssignment.Name = "btnDeleteAssignment";             // Nom du bouton
+            this.btnDeleteAssignment.Size = new System.Drawing.Size(200, 50);    // Taille du bouton
+            this.btnDeleteAssignment.TabIndex = 9;                              // Ordre de tabulation
+            this.btnDeleteAssignment.Text = "Supprimer Affectation";            // Texte du bouton
+            this.btnDeleteAssignment.UseVisualStyleBackColor = false;           // Désactive le style système
+            // Abonnement à l'événement Click pour la suppression
+            this.btnDeleteAssignment.Click += new System.EventHandler(this.btnDeleteAssignment_Click);
+
+            // 
+            // lblNiveau
+            // 
+            this.lblNiveau.AutoSize = true;                        // Permet à l'étiquette de s'ajuster automatiquement
+            this.lblNiveau.Location = new System.Drawing.Point(81, 360); // Positionnement de l'étiquette
+            this.lblNiveau.Name = "lblNiveau";                     // Nom de l'étiquette
+            this.lblNiveau.Size = new System.Drawing.Size(55, 20); // Taille (auto-calculée)
+            this.lblNiveau.TabIndex = 12;                         // Ordre de tabulation
+            this.lblNiveau.Text = "Niveau";                       // Texte affiché
+
+            // 
+            // lblMatieres
+            // 
+            this.lblMatieres.AutoSize = true;
+            this.lblMatieres.Location = new System.Drawing.Point(81, 430);
+            this.lblMatieres.Name = "lblMatieres";
+            this.lblMatieres.Size = new System.Drawing.Size(66, 20);
+            this.lblMatieres.TabIndex = 13;
+            this.lblMatieres.Text = "Matières";
+
+            // 
+            // lblClasses
+            // 
+            this.lblClasses.AutoSize = true;
+            this.lblClasses.Location = new System.Drawing.Point(81, 500);
+            this.lblClasses.Name = "lblClasses";
+            this.lblClasses.Size = new System.Drawing.Size(56, 20);
+            this.lblClasses.TabIndex = 14;
+            this.lblClasses.Text = "Classes";
+
+            // 
+            // panelHeader
+            // 
+            this.panelHeader.BackColor = System.Drawing.Color.LightSkyBlue; // Couleur d'arrière-plan du header
+            // Ajoute Homehead (l'étiquette du titre) dans le panelHeader
+            this.panelHeader.Controls.Add(this.Homehead);
+            this.panelHeader.Dock = System.Windows.Forms.DockStyle.Top;    // Fait en sorte que le panel occupe le haut du formulaire
+            this.panelHeader.Location = new System.Drawing.Point(0, 0);      // Positionnement (coin supérieur gauche)
+            this.panelHeader.Name = "panelHeader";                         // Nom du panel
+            this.panelHeader.Size = new System.Drawing.Size(1279, 80);       // Taille du panel
+            this.panelHeader.TabIndex = 15;                                 // Ordre de tabulation
+
+            // 
+            // Homehead
+            // 
+            this.Homehead.AutoSize = true;                                 // Ajuste automatiquement la taille de l'étiquette
+            // Définit la police avec le nom, la taille, le style (gras) et l'unité
+            this.Homehead.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.Homehead.ForeColor = System.Drawing.Color.White;         // Couleur du texte en blanc
+            this.Homehead.Location = new System.Drawing.Point(18, 19);        // Position dans le panelHeader
+            this.Homehead.Name = "Homehead";                                // Nom de l'étiquette
+            this.Homehead.Size = new System.Drawing.Size(354, 41);           // Taille de l'étiquette (auto-calculée)
+            this.Homehead.TabIndex = 1;                                     // Ordre de tabulation interne du panelHeader
+            this.Homehead.Text = "Affectation Enseignants";                  // Texte affiché dans l'en-tête
+
+            // 
+            // AffectationEnseignants (Form)
+            // 
+            // Paramètres d'échelle pour le formulaire
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            // Mode d'échelle automatique pour le formulaire
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            // Taille du formulaire principal
+            this.ClientSize = new System.Drawing.Size(1279, 900);
+            // Ajoute les contrôles au formulaire dans l'ordre souhaité
+            this.Controls.Add(this.panelHeader);
+            this.Controls.Add(this.lblClasses);
+            this.Controls.Add(this.lblMatieres);
+            this.Controls.Add(this.lblNiveau);
+            this.Controls.Add(this.btnDeleteAssignment);
+            this.Controls.Add(this.btnEditAssignment);
+            this.Controls.Add(this.btnAffecter);
+            this.Controls.Add(this.dataGridViewAssignments);
+            this.Controls.Add(this.comboBoxClasses);
+            this.Controls.Add(this.comboBoxMatieres);
+            this.Controls.Add(this.comboBoxNiveau);
+            this.Controls.Add(this.dataGridViewEnseignants);
+            this.Name = "AffectationEnseignants";                           // Nom du formulaire
+            this.Text = "Gestion Enseignants";                              // Titre du formulaire
+            // Abonnement à l'événement Load du formulaire, appelé lors de son affichage.
+            this.Load += new System.EventHandler(this.AffectationEnseignants_Load);
+            // Fin d'initialisation des contrôles et de la mise en page.
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewEnseignants)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewAssignments)).EndInit();
+            this.panelHeader.ResumeLayout(false);
+            this.panelHeader.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+        }
+
+        #endregion
+    }
+}

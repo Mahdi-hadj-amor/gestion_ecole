@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Update="AffectationEleves.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="AffectationEnseignants.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Control\HoraireCoursTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Control\TextBoxAlphabetique.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Control\TextBoxAlphanumerique.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Control\TextBoxDecimal.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Control\TextBoxEmail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Control\TextBoxNumerique.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Control\TextBoxPhone.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Dashbord.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GestionAbsences.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GestionClasses.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GestionMatieres.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GestionNiveaux.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GestionNotes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GestionPaiements.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GestionUtilisateurs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="InscriptionEleves.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Menu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

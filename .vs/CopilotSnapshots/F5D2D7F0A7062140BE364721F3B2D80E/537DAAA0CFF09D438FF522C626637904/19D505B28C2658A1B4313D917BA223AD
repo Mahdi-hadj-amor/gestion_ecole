@@ -1,0 +1,306 @@
+﻿using System;                                     // Importation de l'espace de noms System pour les types de base.
+using System.Data;                                // Pour utiliser DataTable et DataAdapter pour manipuler les données.
+using System.Windows.Forms;                       // Pour utiliser les classes Windows Forms.
+using Microsoft.Data.SqlClient;                   // Pour utiliser SqlConnection, SqlCommand et autres classes SQL.
+
+namespace GestionEcoleLes4Colombes                   // Déclaration de l'espace de noms de votre application.
+{
+    public partial class AffectationEnseignants : Form   // Déclaration de la classe partielle du formulaire.
+    {
+        private string currentUser;                   // Variable qui contient le nom de l'utilisateur courant.
+
+        // Constructeur du formulaire, appelé lors de l'instanciation de la fenêtre.
+        public AffectationEnseignants(string user)
+        {
+            InitializeComponent();                    // Appel de la méthode générée par le concepteur pour initialiser tous les contrôles.
+            currentUser = user;                       // Affecte le nom de l'utilisateur passé en paramètre à la variable locale.
+            // Remarque: L'abonnement de l'événement SelectionChanged sur dataGridViewEnseignants est défini dans le fichier Designer.
+        }
+
+        // Méthode exécutée lorsque le formulaire est chargé.
+        private void AffectationEnseignants_Load(object sender, EventArgs e)
+        {
+            LoadEnseignants();                        // Charge les enseignants depuis la base de données.
+            LoadNiveaux();                            // Charge les niveaux depuis la base de données.
+        }
+
+        // Fix for CS0426: The type name 'GetConnection' does not exist in the type 'Outil'.
+        // The issue is that `Outil.GetConnection()` is being used incorrectly. Based on the provided type signatures,
+        // `Outil.GetConnection()` is a method, not a static property or nested type. The correct usage is `Outil.GetConnection()`
+        // without the `new` keyword.
+
+        private void LoadEnseignants()
+        {
+            string query = @"
+                SELECT 
+                    u.IDUtilisateur,
+                    u.Nom, 
+                    u.Prenom, 
+                    e.Specialite
+                FROM Enseignant e 
+                JOIN Utilisateur u ON e.IDUtilisateur = u.IDUtilisateur";
+
+            // Corrected usage of Outil.GetConnection()
+            using (SqlConnection connection = Outil.GetConnection())
+            {
+                connection.Open();
+                SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
+                DataTable dt = new DataTable();
+                adapter.Fill(dt);
+                dataGridViewEnseignants.DataSource = dt;
+            }
+        }
+
+        // Charge les matières (Matieres) en fonction du niveau sélectionné.
+        // On effectue un JOIN sur la table de pont (par exemple NiveauMatiere).
+        private void LoadMatieres(int niveauId)
+        {
+            // Requête SQL pour récupérer les matières qui correspondent au niveau donné.
+            string query = @"
+                SELECT m.IDMatiere, m.NomMatiere
+                FROM Matiere m
+                INNER JOIN NiveauMatiere nm ON m.IDMatiere = nm.IDMatiere
+                WHERE nm.IDNiveau = " + niveauId;
+
+            using (SqlConnection connection = Outil.GetConnection())
+            {
+                connection.Open();                    // Ouvre la connexion.
+                SqlDataAdapter adapter = new SqlDataAdapter(query, connection);  // Crée l'adaptateur SQL avec la requête.
+                DataTable dt = new DataTable();       // Crée une DataTable pour stocker les résultats.
+                adapter.Fill(dt);                     // Remplit la DataTable.
+                comboBoxMatieres.DataSource = dt;     // Affecte le résultat comme source du ComboBox.
+                comboBoxMatieres.DisplayMember = "NomMatiere"; // La colonne affichée dans le ComboBox.
+                comboBoxMatieres.ValueMember = "IDMatiere"; // La valeur réelle associée à chaque élément.
+            }
+        }
+
+        // Charge les classes correspondant au niveau sélectionné.
+        private void LoadClasses(int niveauId)
+        {
+            // Requête SQL pour récupérer les classes avec l'IDNiveau correspondant.
+            string query = "SELECT IDClasse, NomClasse FROM Classe WHERE IDNiveau = " + niveauId;
+
+            using (SqlConnection connection = Outil.GetConnection())
+            {
+                connection.Open();                    // Ouvre la connexion SQL.
+                SqlDataAdapter adapter = new SqlDataAdapter(query, connection);  // Crée un adaptateur SQL.
+                DataTable dt = new DataTable();       // Crée une DataTable pour stocker les classes.
+                adapter.Fill(dt);                     // Remplit la DataTable avec les résultats.
+                comboBoxClasses.DataSource = dt;      // Affecte les données au ComboBox des classes.
+                comboBoxClasses.DisplayMember = "NomClasse"; // Définit la colonne visible.
+                comboBoxClasses.ValueMember = "IDClasse";  // Définit la valeur de chaque item.
+            }
+        }
+
+        // Charge la liste des niveaux (Niveaux) depuis la base de données.
+        private void LoadNiveaux()
+        {
+            // Requête SQL pour récupérer tous les niveaux.
+            string query = "SELECT IDNiveau, NomNiveau FROM Niveau";
+
+            using (SqlConnection connection = Outil.GetConnection())
+            {
+                connection.Open();                    // Ouvre la connexion SQL.
+                SqlDataAdapter adapter = new SqlDataAdapter(query, connection);  // Création d'un adaptateur avec la requête.
+                DataTable dt = new DataTable();       // Création d'une DataTable pour stocker les résultats.
+                adapter.Fill(dt);                     // Remplit la DataTable.
+                comboBoxNiveau.DataSource = dt;       // Affecte la DataTable au ComboBox pour les niveaux.
+                comboBoxNiveau.DisplayMember = "NomNiveau"; // Colonne affichée dans le ComboBox.
+                comboBoxNiveau.ValueMember = "IDNiveau"; // Colonne contenant la valeur.
+            }
+            comboBoxNiveau.SelectedIndex = -1;        // Déselectionne tout élément dans le ComboBox.
+        }
+
+        // Méthode appelée quand la sélection du ComboBox des niveaux change.
+        private void comboBoxNiveau_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // Vérifie que SelectedValue n'est pas nul et qu'il peut être converti en entier.
+            if (comboBoxNiveau.SelectedValue != null && int.TryParse(comboBoxNiveau.SelectedValue.ToString(), out int niveauId))
+            {
+                LoadClasses(niveauId);                // Charge les classes pour le niveau sélectionné.
+                LoadMatieres(niveauId);               // Charge les matières pour le niveau sélectionné.
+            }
+        }
+
+        // Méthode appelée quand la sélection dans le DataGridView des enseignants change.
+        private void dataGridViewEnseignants_SelectionChanged(object sender, EventArgs e)
+        {
+            // Vérifie qu'au moins une ligne est sélectionnée.
+            if (dataGridViewEnseignants.SelectedRows.Count > 0)
+            {
+                DataGridViewRow row = dataGridViewEnseignants.SelectedRows[0]; // Récupère la première ligne sélectionnée.
+                // Vérifie que la ligne n'est pas nulle et que la cellule "IDUtilisateur" ne contient pas DBNull.
+                if (row != null && row.Cells["IDUtilisateur"].Value != DBNull.Value)
+                {
+                    // Convertit la valeur de la cellule en entier.
+                    int enseignantId = Convert.ToInt32(row.Cells["IDUtilisateur"].Value);
+                    LoadAssignments(enseignantId);      // Charge les affectations pour cet enseignant.
+                }
+            }
+        }
+
+        // Méthode pour charger les affectations d'un enseignant.
+        private void LoadAssignments(int enseignantId)
+        {
+            // Requête SQL pour récupérer les affectations avec l'ID de l'enseignant et les colonnes clés pour la matière et la classe.
+            string query = @"
+                SELECT  
+                    m.IDMatiere,
+                    m.NomMatiere, 
+                    c.IDClasse,
+                    c.NomClasse, 
+                    em.AffecterPar, 
+                    em.ModifiePar 
+                FROM EnseignantMatiere em 
+                JOIN Matiere m ON em.IDMatiere = m.IDMatiere 
+                JOIN ClasseEnseignant ce ON em.IDUtilisateur = ce.IDUtilisateur 
+                JOIN Classe c ON ce.IDClasse = c.IDClasse 
+                WHERE em.IDUtilisateur = " + enseignantId;
+
+            using (SqlConnection connection = Outil.GetConnection())
+            {
+                connection.Open();                    // Ouvre la connexion.
+                SqlDataAdapter adapter = new SqlDataAdapter(query, connection);  // Crée l'adaptateur SQL.
+                DataTable dt = new DataTable();       // Crée une DataTable pour stocker les affectations.
+                adapter.Fill(dt);                     // Remplit la DataTable avec les résultats.
+                dataGridViewAssignments.DataSource = dt; // Affecte les résultats au DataGridView des affectations.
+            }
+        }
+
+        // Méthode exécutée lors du clic sur le bouton "Affecter".
+        // Cette méthode ajoute une affectation pour l'enseignant, la matière et la classe sélectionnés.
+        private void btnAffecter_Click(object sender, EventArgs e)
+        {
+            // Vérifie que l'utilisateur a sélectionné un enseignant, une matière et une classe.
+            if (dataGridViewEnseignants.SelectedRows.Count > 0 && comboBoxMatieres.SelectedItem != null && comboBoxClasses.SelectedItem != null)
+            {
+                DataGridViewRow row = dataGridViewEnseignants.SelectedRows[0];   // Récupère la première ligne sélectionnée.
+                if (row != null)
+                {
+                    // Récupère l'ID de l'enseignant à partir de la cellule "IDUtilisateur".
+                    int enseignantId = Convert.ToInt32(row.Cells["IDUtilisateur"].Value);
+                    // Récupère l'ID de la matière sélectionnée.
+                    int matiereId = Convert.ToInt32(comboBoxMatieres.SelectedValue);
+                    // Récupère l'ID de la classe sélectionnée.
+                    int classeId = Convert.ToInt32(comboBoxClasses.SelectedValue);
+
+                    using (SqlConnection connection = Outil.GetConnection())
+                    {
+                        connection.Open();            // Ouvre la connexion à la base de données.
+
+                        // Vérifie si l'affectation de la matière existe déjà.
+                        string checkAssignmentQuery = "SELECT COUNT(*) FROM EnseignantMatiere WHERE IDUtilisateur = " + enseignantId + " AND IDMatiere = " + matiereId;
+                        SqlCommand checkAssignmentCommand = new SqlCommand(checkAssignmentQuery, connection);
+                        int assignmentCount = Convert.ToInt32(checkAssignmentCommand.ExecuteScalar()); // Exécute la requête et obtient le nombre d'enregistrements.
+
+                        if (assignmentCount == 0)
+                        {
+                            // Si l'affectation n'existe pas, insère l'affectation de la matière.
+                            string insertAssignmentQuery = "INSERT INTO EnseignantMatiere (IDUtilisateur, IDMatiere, AffecterPar, DateAffectation) VALUES (" + enseignantId + ", " + matiereId + ", '" + currentUser + "', GETDATE())";
+                            SqlCommand insertAssignmentCommand = new SqlCommand(insertAssignmentQuery, connection);
+                            insertAssignmentCommand.ExecuteNonQuery(); // Exécute l'insertion.
+                        }
+
+                        // Vérifie si l'affectation de la classe existe déjà.
+                        string checkClassAssignmentQuery = "SELECT COUNT(*) FROM ClasseEnseignant WHERE IDUtilisateur = " + enseignantId + " AND IDClasse = " + classeId;
+                        SqlCommand checkClassAssignmentCommand = new SqlCommand(checkClassAssignmentQuery, connection);
+                        int classAssignmentCount = Convert.ToInt32(checkClassAssignmentCommand.ExecuteScalar());
+
+                        if (classAssignmentCount == 0)
+                        {
+                            // Si l'affectation de la classe n'existe pas, insère l'affectation.
+                            string insertClassAssignmentQuery = "INSERT INTO ClasseEnseignant (IDClasse, IDUtilisateur, AffecterPar, DateAffectation) VALUES (" + classeId + ", " + enseignantId + ", '" + currentUser + "', GETDATE())";
+                            SqlCommand insertClassAssignmentCommand = new SqlCommand(insertClassAssignmentQuery, connection);
+                            insertClassAssignmentCommand.ExecuteNonQuery(); // Exécute l'insertion.
+                        }
+
+                        LoadAssignments(enseignantId);  // Recharge les affectations pour actualiser le DataGridView.
+                        MessageBox.Show("Affectation réussie!", "Succès"); // Affiche un message de succès.
+                    }
+                }
+            }
+            else
+            {
+                // Si certains éléments ne sont pas sélectionnés, affiche un message d'erreur.
+                MessageBox.Show("Veuillez sélectionner un enseignant, une matière et une classe.", "Erreur");
+            }
+        }
+
+        // Méthode pour modifier une affectation existante via le bouton "Modifier Affectation".
+        private void btnEditAssignment_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewAssignments.SelectedRows.Count > 0 &&
+                dataGridViewEnseignants.SelectedRows.Count > 0 &&
+                comboBoxMatieres.SelectedItem != null && comboBoxClasses.SelectedItem != null)
+            {
+                DataGridViewRow enseignantRow = dataGridViewEnseignants.SelectedRows[0];  // Récupère la ligne sélectionnée dans les enseignants.
+                int enseignantId = Convert.ToInt32(enseignantRow.Cells["IDUtilisateur"].Value);  // Obtient l'ID de l'enseignant.
+                int matiereId = Convert.ToInt32(comboBoxMatieres.SelectedValue); // Obtient l'ID de la matière.
+                int classeId = Convert.ToInt32(comboBoxClasses.SelectedValue);     // Obtient l'ID de la classe.
+
+                using (SqlConnection connection = Outil.GetConnection())
+                {
+                    connection.Open();            // Ouvre la connexion.
+
+                    // Met à jour l'affectation de la matière dans la table EnseignantMatiere.
+                    string updateAssignmentQuery = "UPDATE EnseignantMatiere SET ModifiePar = '" + currentUser + "', DateModification = GETDATE() " +
+                        "WHERE IDUtilisateur = " + enseignantId + " AND IDMatiere = " + matiereId;
+                    SqlCommand updateAssignmentCommand = new SqlCommand(updateAssignmentQuery, connection);
+                    updateAssignmentCommand.ExecuteNonQuery();  // Exécute la mise à jour.
+
+                    // Met à jour l'affectation de la classe dans la table ClasseEnseignant.
+                    string updateClassAssignmentQuery = "UPDATE ClasseEnseignant SET ModifiePar = '" + currentUser + "', DateModification = GETDATE() " +
+                        "WHERE IDUtilisateur = " + enseignantId + " AND IDClasse = " + classeId;
+                    SqlCommand updateClassAssignmentCommand = new SqlCommand(updateClassAssignmentQuery, connection);
+                    updateClassAssignmentCommand.ExecuteNonQuery(); // Exécute la mise à jour.
+
+                    LoadAssignments(enseignantId);  // Recharge les affectations pour actualiser l'affichage.
+                    MessageBox.Show("Affectation modifiée avec succès!", "Succès"); // Affiche un message de confirmation.
+                }
+            }
+            else
+            {
+                // Affiche un message d'erreur si une affectation ou les éléments nécessaires ne sont pas sélectionnés.
+                MessageBox.Show("Veuillez sélectionner une affectation, la matière et la classe.", "Erreur");
+            }
+        }
+
+        // Méthode pour supprimer une affectation via le bouton "Supprimer Affectation".
+        private void btnDeleteAssignment_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewAssignments.SelectedRows.Count > 0 &&
+                dataGridViewEnseignants.SelectedRows.Count > 0)
+            {
+                DataGridViewRow assignRow = dataGridViewAssignments.SelectedRows[0]; // Récupère la ligne sélectionnée dans les affectations.
+                DataGridViewRow enseignantRow = dataGridViewEnseignants.SelectedRows[0]; // Récupère la ligne sélectionnée dans les enseignants.
+
+                int enseignantId = Convert.ToInt32(enseignantRow.Cells["IDUtilisateur"].Value); // Obtient l'ID de l'enseignant.
+                int matiereId = Convert.ToInt32(assignRow.Cells["IDMatiere"].Value);            // Obtient l'ID de la matière.
+                int classeId = Convert.ToInt32(assignRow.Cells["IDClasse"].Value);              // Obtient l'ID de la classe.
+
+                using (SqlConnection connection = Outil.GetConnection())
+                {
+                    connection.Open();            // Ouvre la connexion.
+
+                    // Supprime l'affectation de la matière.
+                    string deleteAssignmentQuery = "DELETE FROM EnseignantMatiere WHERE IDUtilisateur = " + enseignantId + " AND IDMatiere = " + matiereId;
+                    SqlCommand deleteAssignmentCommand = new SqlCommand(deleteAssignmentQuery, connection);
+                    deleteAssignmentCommand.ExecuteNonQuery();  // Exécute la suppression.
+
+                    // Supprime l'affectation de la classe.
+                    string deleteClassAssignmentQuery = "DELETE FROM ClasseEnseignant WHERE IDUtilisateur = " + enseignantId + " AND IDClasse = " + classeId;
+                    SqlCommand deleteClassAssignmentCommand = new SqlCommand(deleteClassAssignmentQuery, connection);
+                    deleteClassAssignmentCommand.ExecuteNonQuery(); // Exécute la suppression.
+
+                    LoadAssignments(enseignantId);  // Recharge les affectations pour mettre à jour l'affichage.
+                    MessageBox.Show("Affectation supprimée avec succès!", "Succès"); // Affiche un message de confirmation.
+                }
+            }
+            else
+            {
+                // Affiche un message d'erreur si aucune affectation n'est sélectionnée.
+                MessageBox.Show("Veuillez sélectionner une affectation.", "Erreur");
+            }
+        }
+    }
+}
